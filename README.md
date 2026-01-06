@@ -55,6 +55,21 @@ npm run lint
 
 For detailed setup instructions, styling guidelines, and development practices, see [docs/SETUP.md](./docs/SETUP.md).
 
+## ⚠️ Important Notes
+
+**This is a Vite project and must be run using the Vite development server.**
+
+❌ **DO NOT** open `index.html` directly in a browser or use static file servers (like Live Server)  
+✅ **DO** use `npm run dev` to start the Vite development server
+
+Vite handles:
+- TypeScript compilation
+- React JSX transformation
+- Module resolution and bundling
+- Hot Module Replacement (HMR)
+
+Opening `index.html` directly will result in MIME type errors because the browser cannot process TypeScript/JSX files without Vite's build pipeline.
+
 ## 🌱 Community Values
 
 The Permacultii community is oriented towards:

@@ -93,3 +93,38 @@ The Permacultii community is oriented towards:
 - ✅ Sharing knowledge and experiences
 - ❌ Against greenwashing
 - ❌ Against pollution, suffering, hate, and negativity
+
+## Troubleshooting
+
+### MIME Type Error When Loading Modules
+
+**Problem**: You see an error like:
+```
+Loading module from "http://127.0.0.1:5500/src/main.tsx" was blocked because of a disallowed MIME type ("application/octet-stream")
+```
+
+**Cause**: You're trying to open `index.html` directly in a browser or using a static file server (like Live Server, Python's HTTP server, etc.) instead of the Vite development server.
+
+**Solution**: This project requires Vite to run. Always use:
+```bash
+npm run dev
+```
+
+**Why?** Vite provides:
+- TypeScript to JavaScript compilation
+- React JSX transformation
+- ES modules bundling
+- Hot Module Replacement (HMR)
+- Development server with proper MIME types
+
+Static file servers cannot handle TypeScript/JSX files, which is why you get MIME type errors.
+
+### Port Already in Use
+
+If port 5173 is already in use, Vite will automatically try the next available port (5174, 5175, etc.). Check the terminal output after running `npm run dev` to see which port is being used.
+
+### Module Not Found Errors
+
+If you see module resolution errors, ensure:
+1. You've run `npm install` to install all dependencies
+2. Your IDE/editor recognizes the `@/` path alias (configured in `tsconfig.app.json` and `vite.config.ts`)
